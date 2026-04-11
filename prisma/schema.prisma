@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+  /// 生成到 src/db，便于与业务代码同仓浏览、统一从 `#/db` 引用（路径相对本文件 prisma/schema.prisma）
+  output   = "../src/db/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// 商品表（简单 demo）
+model Goods {
+  id        String   @id @default(uuid())
+  name      String
+  priceCent Int      @default(0) // 价格：分，避免浮点
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// 店铺（路由 demo：读 / 写）
+model Shop {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+/// 应用日志（Logger sink = database 时写入）
+model AppLog {
+  id        String   @id @default(uuid())
+  channel   String
+  line      String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([channel])
+}
