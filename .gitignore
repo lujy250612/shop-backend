@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+*.tsbuildinfo
+
+# Environment (勿提交密钥；可保留 .env.example 并由文档说明复制为 .env)
+.env
+.env.local
+.env.*.local
+
+# Logs（运行时 / requestLogger 等）
+logs/
+*.log
+
+# Test & coverage
+coverage/
+.nyc_output/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE（若需共享团队设置可删下面两行）
+.idea/
+
+# Prisma（按需：若希望 clone 后必须 prisma generate，可取消下一行注释）
+# src/db/generated/
+
+# 临时 / 缓存
+.cache/
+tmp/
+temp/
